@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+  <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pizza Potter - Begrüßung</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/animations.css">
+  </head>
+  <body class="hp-bg">
+  <main class="card">
+      <header class="hero">
+        <h1>Willkommen bei Pizza Potter</h1>
+        <p class="muted">Gib deinen Namen ein, um deine magische Pizza zu erstellen.</p>
+      </header>
+
+      <section class="login-card">
+        <form method="post" action="/name" class="main-login">
+          <label class="vis-label">Name</label>
+          <input name="name" placeholder="Dein Name" required autocomplete="name" />
+          <button type="submit" class="primary">Weiter</button>
+        </form>
+
+        <div class="baker-card">
+          <div class="baker-head">Für Bäcker</div>
+          <button id="openBaker" class="ghost">Bäcker-Login</button>
+          <form id="bakerForm" method="post" action="/baker-login" class="baker-form" aria-hidden="true">
+            <label class="vis-label">PIN</label>
+            <input name="pin" type="password" inputmode="numeric" pattern="[0-9]*" required placeholder="PIN eingeben">
+            <button type="submit" class="primary small">Einloggen</button>
+          </form>
+        </div>
+      </section>
+
+      <script>
+        document.getElementById('openBaker').addEventListener('click', function(){
+          var f = document.getElementById('bakerForm');
+          if (!f) return;
+          f.style.display = (f.style.display === 'block') ? 'none' : 'block';
+          f.setAttribute('aria-hidden', f.style.display === 'none' ? 'true' : 'false');
+        });
+      </script>
+  <script src="/static/animations.js" defer></script>
+      
+    </main>
+  </body>
+</html>

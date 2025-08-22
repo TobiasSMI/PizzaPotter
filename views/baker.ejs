@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+  <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pizza Potter - Bäcker</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/animations.css">
+  </head>
+  <body class="hp-bg">
+  <main class="card">
+  <h1>Dunkelkammer der Bestellungen</h1>
+  <div class="points">Gesammelte Snitch-Punkte: <span class="snitch-badge"><%= (typeof snitchPoints !== 'undefined' ? snitchPoints : 0) %></span></div>
+      <% if (!orders.length) { %>
+        <p>Keine offenen Bestellungen.</p>
+      <% } else { %>
+        <form id="deleteAllForm" method="post" action="/baker/deleteAll" onsubmit="return confirm('Alle Bestellungen löschen?');">
+          <button type="submit">Alle Bestellungen löschen</button>
+        </form>
+        <form id="resetSnitchForm" method="post" action="/baker/resetSnitch" onsubmit="return confirm('Schnatzzähler wirklich auf 0 setzen?');" style="display:inline-block; margin-left:10px;">
+          <button type="submit">Schnatz-Zähler zurücksetzen</button>
+        </form>
+        <ul class="orders">
+        <% orders.forEach(function(o, idx){ %>
+          <li>
+            <strong><%= o.name %></strong> - <em><%= o.createdAtFormatted || o.createdAt %></em>
+            <div>Zutaten: <%= o.toppings.join(', ') || 'Keine' %></div>
+            <form method="post" action="/baker/delete" style="display:inline-block; margin-top:6px;">
+              <input type="hidden" name="id" value="<%= o.id %>">
+              <button type="submit" onclick="return confirm('Diese Bestellung löschen?')">Löschen</button>
+            </form>
+          </li>
+        <% }); %>
+        </ul>
+      <% } %>
+  <p><a href="/">Zur Startseite</a></p>
+  <script src="/static/animations.js" defer></script>
+  <script>
+    // Fallback: after submitting deleteAll, ensure we return to /baker
+    (function(){
+      var f = document.getElementById('deleteAllForm');
+      if (!f) return;
+      f.addEventListener('submit', function(){
+        // If server redirect fails or is blocked, navigate back after 1s
+        setTimeout(function(){
+          if (location.pathname !== '/baker') location.href = '/baker';
+        }, 1000);
+      });
+    })();
+  </script>
+    </main>
+  </body>
+</html>

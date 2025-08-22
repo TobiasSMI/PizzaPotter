@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+  <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pizza Potter - Bestellen</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/animations.css">
+  </head>
+  <body class="hp-bg">
+    <main class="card">
+      <h1>Hallo <%= name %>, belege deine Pizza</h1>
+      <div class="points">Gesammelte Punkte: <span class="snitch-badge"><%= (typeof snitchPoints !== 'undefined' ? snitchPoints : 0) %></span></div>
+      <form id="orderForm" method="post" action="/order">
+        <fieldset>
+          <legend>Zutaten</legend>
+          <div class="toppings-grid">
+            <label class="topping-item"><input type="checkbox" name="topping" value="Feta" <%= selectedToppings.includes('Feta') ? 'checked' : '' %>><span class="icon">🧀</span><span class="label">Feta</span></label>
+            <label class="topping-item"><input type="checkbox" name="topping" value="Gouda" <%= (selectedToppings.length ? (selectedToppings.includes('Gouda') ? 'checked' : '') : 'checked') %>><span class="icon">🧀</span><span class="label">Gouda</span></label>
+            <label class="topping-item"><input type="checkbox" name="topping" value="Cheddar" <%= selectedToppings.includes('Cheddar') ? 'checked' : '' %>><span class="icon">🧀</span><span class="label">Cheddar</span></label>
+            <label class="topping-item"><input type="checkbox" name="topping" value="Mozarella" <%= selectedToppings.includes('Mozarella') ? 'checked' : '' %>><span class="icon">🧀</span><span class="label">Mozarella</span></label>
+            <label class="topping-item"><input type="checkbox" name="topping" value="Salami" <%= selectedToppings.includes('Salami') ? 'checked' : '' %>><span class="icon">🍖</span><span class="label">Salami</span></label>
+            <label class="topping-item"><input type="checkbox" name="topping" value="Schinken" <%= selectedToppings.includes('Schinken') ? 'checked' : '' %>><span class="icon">🍖</span><span class="label">Schinken</span></label>
+            <label class="topping-item"><input type="checkbox" name="topping" value="Thunfisch" <%= selectedToppings.includes('Thunfisch') ? 'checked' : '' %>><span class="icon">🐟</span><span class="label">Thunfisch</span></label>
+            <label class="topping-item"><input type="checkbox" name="topping" value="Tomatensauce" <%= (selectedToppings.length ? (selectedToppings.includes('Tomatensauce') ? 'checked' : '') : 'checked') %>><span class="icon">🍅</span><span class="label">Tomatensauce</span></label>
+            <label class="topping-item"><input type="checkbox" name="topping" value="Ananas" <%= selectedToppings.includes('Ananas') ? 'checked' : '' %>><span class="icon">🍍</span><span class="label">Ananas</span></label>
+            <label class="topping-item"><input type="checkbox" name="topping" value="Paprika" <%= selectedToppings.includes('Paprika') ? 'checked' : '' %>><span class="icon">🫑</span><span class="label">Paprika</span></label>
+            <label class="topping-item"><input type="checkbox" name="topping" value="Zwiebeln" <%= selectedToppings.includes('Zwiebeln') ? 'checked' : '' %>><span class="icon">🧅</span><span class="label">Zwiebeln</span></label>
+            <label class="topping-item"><input type="checkbox" name="topping" value="Oregano" <%= (selectedToppings.length ? (selectedToppings.includes('Oregano') ? 'checked' : '') : 'checked') %>><span class="icon">🌿</span><span class="label">Oregano</span></label>
+          </div>
+        </fieldset>
+        <% if (typeof editId !== 'undefined' && editId) { %>
+          <input type="hidden" name="editId" value="<%= editId %>">
+        <% } %>
+  <button id="orderBtn" type="submit"><%= (typeof editId !== 'undefined' && editId) ? 'Änderungen speichern' : 'Pizza bestellen' %></button>
+      </form>
+      <div id="magic" aria-hidden="true"></div>
+  <script src="/static/magic.js"></script>
+  <script src="/static/animations.js" defer></script>
+    </main>
+  </body>
+</html>

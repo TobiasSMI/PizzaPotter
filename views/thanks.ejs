@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+  <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pizza Potter - Danke</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/animations.css">
+  </head>
+  <body class="hp-bg">
+    <main class="card">
+  <h1>Die Firma dankt, <%= name %>!</h1>
+  <div class="points">Schnatz-Punkte während der Wartezeit: <span class="snitch-badge"><%= (typeof snitchPoints !== 'undefined' ? snitchPoints : 0) %></span></div>
+  <div class="bonus-hint muted-small">Fange den Schnatz oder klicke die goldenen Ziele für Bonuspunkte!</div>
+  <div id="bonusArea" class="bonus-target-area" aria-hidden="true"></div>
+      <% if (order) { %>
+        <div class="thank-grid">
+          <div class="thank-left">
+            <h2>Deine Bestellung</h2>
+            <div class="order-summary">
+              <div><strong>Erstellt:</strong> <%= order.createdAtFormatted || order.createdAt %></div>
+              <div><strong>Zutaten:</strong> <%= order.toppings.join(', ') || 'Keine' %></div>
+              <div><strong>Preis:</strong> 1 Galleone, 13 Sickel, 15 Knuts</div>
+            </div>
+            <form method="get" action="/order">
+              <input type="hidden" name="edit" value="1">
+              <input type="hidden" name="orderId" value="<%= order.id %>">
+              <button type="submit">Bestellung bearbeiten</button>
+            </form>
+          </div>
+          <div class="thank-right">
+            <div class="thumbs">
+              <span class="thumb-img-wrapper">
+                <img class="thumb-img" src="/static/c3ab68f9-2c54-41ca-946b-dc4acd73e17f.png" alt="Daumen hoch - Danke für deine Bestellung">
+                <span class="sparkle" aria-hidden="true"></span>
+              </span>
+            <% 
+                const sayings = [
+                    `Danke, ${name}! Selbst Dobby würde deine Pizza servieren wollen.`,
+                    `Mit so einer Bestellung, ${name}, bist du der wahre Zaubermeister.`,
+                    `Accio Pizza! ${name}, deine Lieferung ist unterwegs.`,
+                    `Sogar Snape lächelt bei deiner Bestellung, ${name}.`,
+                    `Du hast mehr Geschmack als Bertie Botts Bohnen, ${name}!`,
+                    `Deine Pizza ist magischer als ein Patronus, ${name}.`,
+                    `Sogar Voldemort würde für deine Pizza zurückkehren, ${name}!`,
+                    `Hagrid sagt: “Das ist eine große Bestellung, ${name}!”`,
+                    `Mit dieser Pizza bist du der Champion des Trimagischen Turniers, ${name}.`,
+                    `Sogar die Peitschende Weide würde für dich Platz machen, ${name}.`,
+                    `Deine Bestellung ist so geheim wie die Kammer des Schreckens, ${name}.`,
+                    `Du hast mehr Zauber als ein Nimbus 2000, ${name}!`,
+                ];
+                const randomSaying = sayings[Math.floor(Math.random() * sayings.length)];
+            %>
+            <div><%= randomSaying %></div>
+            </div>
+          </div>
+        </div>
+      <% } else { %>
+        <p>Deine Bestellung wurde aufgenommen. Bitte etwas Geduld, wir können nicht hexen.</p>
+      <% } %>      
+    </main>
+  <script src="/static/animations.js" defer></script>
+  <script>
+    (function(){
+      const spark = document.querySelector('.thumbs .sparkle');
+      if (!spark) return;
+      function show() {
+        spark.classList.remove('show');
+        // restart
+        void spark.offsetWidth;
+        spark.classList.add('show');
+      }
+      // show on load
+      setTimeout(show, 300);
+      // random repeats
+      setInterval(function(){ if(Math.random()<0.35) show(); }, 3500);
+    })();
+  </script>
+  </body>
+</html>

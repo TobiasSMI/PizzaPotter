@@ -1,0 +1,25 @@
+/* Background magical animations: stars, flying brooms, owls */
+body::before {
+  content: '';
+  position: fixed;
+  left: 0; top: 0; right: 0; bottom: 0;
+  background: transparent;
+  pointer-events: none;
+}
+.star { position: fixed; width: 4px; height: 4px; background: #fff9d6; border-radius: 50%; box-shadow: 0 0 8px rgba(255,216,107,0.8); opacity: 0.9 }
+.broom {
+  position: fixed; width: 60px; height: 24px; background: linear-gradient(90deg,#6b3f00,#4a2a00); border-radius: 6px; transform-origin: center; box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+}
+.owl { position: fixed; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 12%, transparent 13%), radial-gradient(circle at 65% 30%, #fff 12%, transparent 13%), linear-gradient(#6b4b2a,#5b3b20); box-shadow: 0 3px 8px rgba(0,0,0,0.6); }
+.owl::after{ content:''; position:absolute; left:9px; top:20px; width:16px; height:6px; border-radius:3px; background:#ffd86b }
+
+@keyframes broomFly {
+  from { transform: translateX(-20%) translateY(10vh) rotate(-10deg) }
+  to { transform: translateX(120%) translateY(-40vh) rotate(10deg) }
+}
+
+@keyframes starTwinkle {
+  from { opacity: 0.1 }
+  50% { opacity: 1 }
+  to { opacity: 0.2 }
+}
