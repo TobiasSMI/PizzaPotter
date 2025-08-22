@@ -12,21 +12,24 @@
       <h1>Hallo <%= name %>, belege deine Pizza</h1>
       <div class="points">Gesammelte Punkte: <span class="snitch-badge"><%= (typeof snitchPoints !== 'undefined' ? snitchPoints : 0) %></span></div>
       <form id="orderForm" method="post" action="/order">
+        <div class="magic-toggle" style="margin-bottom:10px">
+          <label style="display:flex;align-items:center;gap:8px"><input id="magicNamesToggle" type="checkbox"> Magische Namen anzeigen</label>
+        </div>
         <fieldset>
           <legend>Zutaten</legend>
           <div class="toppings-grid">
-            <label class="topping-item"><input type="checkbox" name="topping" value="Feta" <%= selectedToppings.includes('Feta') ? 'checked' : '' %>><span class="icon">🧀</span><span class="label">Feta</span></label>
-            <label class="topping-item"><input type="checkbox" name="topping" value="Gouda" <%= (selectedToppings.length ? (selectedToppings.includes('Gouda') ? 'checked' : '') : 'checked') %>><span class="icon">🧀</span><span class="label">Gouda</span></label>
-            <label class="topping-item"><input type="checkbox" name="topping" value="Cheddar" <%= selectedToppings.includes('Cheddar') ? 'checked' : '' %>><span class="icon">🧀</span><span class="label">Cheddar</span></label>
-            <label class="topping-item"><input type="checkbox" name="topping" value="Mozarella" <%= selectedToppings.includes('Mozarella') ? 'checked' : '' %>><span class="icon">🧀</span><span class="label">Mozarella</span></label>
-            <label class="topping-item"><input type="checkbox" name="topping" value="Salami" <%= selectedToppings.includes('Salami') ? 'checked' : '' %>><span class="icon">🍖</span><span class="label">Salami</span></label>
-            <label class="topping-item"><input type="checkbox" name="topping" value="Schinken" <%= selectedToppings.includes('Schinken') ? 'checked' : '' %>><span class="icon">🍖</span><span class="label">Schinken</span></label>
-            <label class="topping-item"><input type="checkbox" name="topping" value="Thunfisch" <%= selectedToppings.includes('Thunfisch') ? 'checked' : '' %>><span class="icon">🐟</span><span class="label">Thunfisch</span></label>
-            <label class="topping-item"><input type="checkbox" name="topping" value="Tomatensauce" <%= (selectedToppings.length ? (selectedToppings.includes('Tomatensauce') ? 'checked' : '') : 'checked') %>><span class="icon">🍅</span><span class="label">Tomatensauce</span></label>
-            <label class="topping-item"><input type="checkbox" name="topping" value="Ananas" <%= selectedToppings.includes('Ananas') ? 'checked' : '' %>><span class="icon">🍍</span><span class="label">Ananas</span></label>
-            <label class="topping-item"><input type="checkbox" name="topping" value="Paprika" <%= selectedToppings.includes('Paprika') ? 'checked' : '' %>><span class="icon">🫑</span><span class="label">Paprika</span></label>
-            <label class="topping-item"><input type="checkbox" name="topping" value="Zwiebeln" <%= selectedToppings.includes('Zwiebeln') ? 'checked' : '' %>><span class="icon">🧅</span><span class="label">Zwiebeln</span></label>
-            <label class="topping-item"><input type="checkbox" name="topping" value="Oregano" <%= (selectedToppings.length ? (selectedToppings.includes('Oregano') ? 'checked' : '') : 'checked') %>><span class="icon">🌿</span><span class="label">Oregano</span></label>
+            <label class="topping-item"><input type="checkbox" name="topping" value="Feta" <%= selectedToppings.includes('Feta') ? 'checked' : '' %>><span class="icon">🐐</span><span class="label" data-normal="Feta" data-magic="Zentauren-Feta">Feta</span></label>
+            <label class="topping-item"><input type="checkbox" name="topping" value="Gouda" <%= (selectedToppings.length ? (selectedToppings.includes('Gouda') ? 'checked' : '') : 'checked') %>><span class="icon">🧀</span><span class="label" data-normal="Gouda" data-magic="Gryffindor-Gouda">Gouda</span></label>
+            <label class="topping-item"><input type="checkbox" name="topping" value="Cheddar" <%= selectedToppings.includes('Cheddar') ? 'checked' : '' %>><span class="icon">🧀</span><span class="label" data-normal="Cheddar" data-magic="Basilisken-Cheddar">Cheddar</span></label>
+            <label class="topping-item"><input type="checkbox" name="topping" value="Mozarella" <%= selectedToppings.includes('Mozarella') ? 'checked' : '' %>><span class="icon">🐄</span><span class="label" data-normal="Mozarella" data-magic="Fawkes-Mozzarella">Mozarella</span></label>
+            <label class="topping-item"><input type="checkbox" name="topping" value="Salami" <%= selectedToppings.includes('Salami') ? 'checked' : '' %>><span class="icon">🥓</span><span class="label" data-normal="Salami" data-magic="Drachen-Salami">Salami</span></label>
+            <label class="topping-item"><input type="checkbox" name="topping" value="Schinken" <%= selectedToppings.includes('Schinken') ? 'checked' : '' %>><span class="icon">🍖</span><span class="label" data-normal="Schinken" data-magic="Hippogreif-Schinken">Schinken</span></label>
+            <label class="topping-item"><input type="checkbox" name="topping" value="Thunfisch" <%= selectedToppings.includes('Thunfisch') ? 'checked' : '' %>><span class="icon">🐟</span><span class="label" data-normal="Thunfisch" data-magic="Meerjungfrauen-Thunfisch">Thunfisch</span></label>
+            <label class="topping-item"><input type="checkbox" name="topping" value="Tomatensauce" <%= (selectedToppings.length ? (selectedToppings.includes('Tomatensauce') ? 'checked' : '') : 'checked') %>><span class="icon">🍅</span><span class="label" data-normal="Tomatensauce" data-magic="Feuerkelch-Sauce">Tomatensauce</span></label>
+            <label class="topping-item"><input type="checkbox" name="topping" value="Ananas" <%= selectedToppings.includes('Ananas') ? 'checked' : '' %>><span class="icon">🍍</span><span class="label" data-normal="Ananas" data-magic="Goldener Schnatz-Ananas">Ananas</span></label>
+            <label class="topping-item"><input type="checkbox" name="topping" value="Paprika" <%= selectedToppings.includes('Paprika') ? 'checked' : '' %>><span class="icon">🫑</span><span class="label" data-normal="Paprika" data-magic="Phönix-Paprika">Paprika</span></label>
+            <label class="topping-item"><input type="checkbox" name="topping" value="Zwiebeln" <%= selectedToppings.includes('Zwiebeln') ? 'checked' : '' %>><span class="icon">🧅</span><span class="label" data-normal="Zwiebeln" data-magic="Tränentröpfchen-Zwiebel">Zwiebeln</span></label>
+            <label class="topping-item"><input type="checkbox" name="topping" value="Oregano" <%= (selectedToppings.length ? (selectedToppings.includes('Oregano') ? 'checked' : '') : 'checked') %>><span class="icon">🌿</span><span class="label" data-normal="Oregano" data-magic="Hauselfen-Oregano">Oregano</span></label>
           </div>
         </fieldset>
         <% if (typeof editId !== 'undefined' && editId) { %>
@@ -37,6 +40,33 @@
       <div id="magic" aria-hidden="true"></div>
   <script src="/static/magic.js"></script>
   <script src="/static/animations.js" defer></script>
+  <script>
+    (function(){
+      const toggle = document.getElementById('magicNamesToggle');
+      const STORAGE_KEY = 'pp_magic_names';
+      function applyState(checked){
+        document.querySelectorAll('.topping-item .label').forEach(function(el){
+          const normal = el.getAttribute('data-normal');
+          const magic = el.getAttribute('data-magic');
+          if (checked && magic) el.textContent = magic;
+          else el.textContent = normal || el.textContent;
+        });
+        if (toggle) toggle.checked = !!checked;
+      }
+      // init from localStorage
+      try{
+        const saved = localStorage.getItem(STORAGE_KEY);
+        applyState(saved === '1');
+      }catch(e){ applyState(false); }
+      if (toggle){
+        toggle.addEventListener('change', function(){
+          const val = toggle.checked ? '1' : '0';
+          try{ localStorage.setItem(STORAGE_KEY, val); }catch(e){}
+          applyState(toggle.checked);
+        });
+      }
+    })();
+  </script>
     </main>
   </body>
 </html>
