@@ -10,6 +10,7 @@
   <body class="hp-bg">
     <main class="card">
   <h1>Die Firma dankt, <%= name %>!</h1>
+  <div class="muted">Haus: <strong><%= (typeof house !== 'undefined' ? house : 'Gryffindor') %></strong></div>
   <div class="points">Schnatz-Punkte während der Wartezeit: <span class="snitch-badge"><%= (typeof snitchPoints !== 'undefined' ? snitchPoints : 0) %></span></div>
   <div class="bonus-hint muted-small">Fange den Schnatz oder klicke die goldenen Ziele für Bonuspunkte!</div>
   <div id="bonusArea" class="bonus-target-area" aria-hidden="true"></div>
@@ -19,7 +20,18 @@
             <h2>Deine Bestellung</h2>
             <div class="order-summary">
               <div><strong>Erstellt:</strong> <%= order.createdAtFormatted || order.createdAt %></div>
-              <div><strong>Zutaten:</strong> <%= order.toppings.join(', ') || 'Keine' %></div>
+              <div><strong>Zutaten:</strong></div>
+              <div class="pergament">
+                <% if (order.toppings && order.toppings.length) { %>
+                  <ul class="pergament-list">
+                    <% order.toppings.forEach(function(t){ %>
+                      <li><%= t %></li>
+                    <% }); %>
+                  </ul>
+                <% } else { %>
+                  <div class="muted">Keine</div>
+                <% } %>
+              </div>
               <div><strong>Preis:</strong> 1 Galleone, 13 Sickel, 15 Knuts</div>
             </div>
             <form method="get" action="/order">
@@ -31,24 +43,24 @@
           <div class="thank-right">
             <div class="thumbs">
               <span class="thumb-img-wrapper">
-                <img class="thumb-img" src="/static/c3ab68f9-2c54-41ca-946b-dc4acd73e17f.png" alt="Daumen hoch - Danke für deine Bestellung">
+                <img class="thumb-img" src="/static/c3ab68f9-2c54-41ca-946b-dc4acd73e17f.png" alt="Daumen hoch - Danke für Deine Bestellung">
                 <span class="sparkle" aria-hidden="true"></span>
               </span>
             <% 
-                const sayings = [
-                    `Danke, ${name}! Selbst Dobby würde deine Pizza servieren wollen.`,
-                    `Mit so einer Bestellung, ${name}, bist du der wahre Zaubermeister.`,
-                    `Accio Pizza! ${name}, deine Lieferung ist unterwegs.`,
-                    `Sogar Snape lächelt bei deiner Bestellung, ${name}.`,
-                    `Du hast mehr Geschmack als Bertie Botts Bohnen, ${name}!`,
-                    `Deine Pizza ist magischer als ein Patronus, ${name}.`,
-                    `Sogar Voldemort würde für deine Pizza zurückkehren, ${name}!`,
-                    `Hagrid sagt: “Das ist eine große Bestellung, ${name}!”`,
-                    `Mit dieser Pizza bist du der Champion des Trimagischen Turniers, ${name}.`,
-                    `Sogar die Peitschende Weide würde für dich Platz machen, ${name}.`,
-                    `Deine Bestellung ist so geheim wie die Kammer des Schreckens, ${name}.`,
-                    `Du hast mehr Zauber als ein Nimbus 2000, ${name}!`,
-                ];
+        const sayings = [
+          `Danke, ${name}! Selbst Dobby würde Deine Pizza servieren wollen.`,
+          `Mit so einer Bestellung, ${name}, bist Du der wahre Zaubermeister.`,
+          `Accio Pizza! ${name}, Deine Lieferung ist unterwegs.`,
+          `Sogar Snape lächelt bei Deiner Bestellung, ${name}.`,
+          `Du hast mehr Geschmack als Bertie Botts Bohnen, ${name}!`,
+          `Deine Pizza ist magischer als ein Patronus, ${name}.`,
+          `Sogar Voldemort würde für Deine Pizza zurückkehren, ${name}!`,
+          `Hagrid sagt: “Das ist eine große Bestellung, ${name}!”`,
+          `Mit dieser Pizza bist Du der Champion des Trimagischen Turniers, ${name}.`,
+          `Sogar die Peitschende Weide würde für Dich Platz machen, ${name}.`,
+          `Deine Bestellung ist so geheim wie die Kammer des Schreckens, ${name}.`,
+          `Du hast mehr Zauber als ein Nimbus 2000, ${name}!`,
+        ];
                 const randomSaying = sayings[Math.floor(Math.random() * sayings.length)];
             %>
             <div><%= randomSaying %></div>
@@ -59,7 +71,11 @@
         <p>Deine Bestellung wurde aufgenommen. Bitte etwas Geduld, wir können nicht hexen.</p>
       <% } %>      
     </main>
-  <script src="/static/animations.js" defer></script>
+    <script>
+  // expose chosen house to client JS as a fallback if /snitch response doesn't include it
+  window.PP_HOUSE = "<%= (typeof house !== 'undefined' ? house : 'Gryffindor') %>";
+    </script>
+    <script src="/static/animations.js" defer></script>
   <script>
     (function(){
       const spark = document.querySelector('.thumbs .sparkle');

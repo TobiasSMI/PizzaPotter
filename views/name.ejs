@@ -11,13 +11,39 @@
   <main class="card">
       <header class="hero">
         <h1>Willkommen bei Pizza Potter</h1>
-        <p class="muted">Gib deinen Namen ein, um deine magische Pizza zu erstellen.</p>
+  <p class="muted">Gib Deinen Namen ein, um Deine magische Pizza zu erstellen.</p>
       </header>
 
       <section class="login-card">
         <form method="post" action="/name" class="main-login">
           <label class="vis-label">Name</label>
           <input name="name" placeholder="Dein Name" required autocomplete="name" />
+          <label style="margin-top:8px">Haus</label>
+          <div class="house-choices" role="radiogroup" aria-label="Haus wählen">
+            <input type="radio" id="house-gryff" name="house" value="Gryffindor" <%= (!house || house === 'Gryffindor') ? 'checked' : '' %> />
+            <label for="house-gryff" class="house-card">
+              <img src="/static/icons/gryffindor.svg" alt="Gryffindor" class="house-crest" />
+              <span class="house-name">Gryffindor</span>
+            </label>
+
+            <input type="radio" id="house-slyth" name="house" value="Slytherin" <%= (typeof house !== 'undefined' && house === 'Slytherin') ? 'checked' : '' %> />
+            <label for="house-slyth" class="house-card">
+              <img src="/static/icons/slytherin.svg" alt="Slytherin" class="house-crest" />
+              <span class="house-name">Slytherin</span>
+            </label>
+
+            <input type="radio" id="house-huff" name="house" value="Hufflepuff" <%= (typeof house !== 'undefined' && house === 'Hufflepuff') ? 'checked' : '' %> />
+            <label for="house-huff" class="house-card">
+              <img src="/static/icons/hufflepuff.svg" alt="Hufflepuff" class="house-crest" />
+              <span class="house-name">Hufflepuff</span>
+            </label>
+
+            <input type="radio" id="house-raven" name="house" value="Ravenclaw" <%= (typeof house !== 'undefined' && house === 'Ravenclaw') ? 'checked' : '' %> />
+            <label for="house-raven" class="house-card">
+              <img src="/static/icons/ravenclaw.svg" alt="Ravenclaw" class="house-crest" />
+              <span class="house-name">Ravenclaw</span>
+            </label>
+          </div>
           <button type="submit" class="primary">Weiter</button>
         </form>
 

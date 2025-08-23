@@ -17,6 +17,8 @@ app.use('/static', express.static(path.join(__dirname, 'static')));
 app.use((req, res, next) => {
   const pts = parseInt(req.cookies.snitchPoints || '0', 10);
   res.locals.snitchPoints = Number.isNaN(pts) ? 0 : pts;
+  // expose selected house (for templates)
+  res.locals.house = req.cookies.house || 'Gryffindor';
   next();
 });
 
@@ -42,8 +44,11 @@ app.get('/', (req, res) => {
 
 app.post('/name', (req, res) => {
   const name = (req.body.name || '').trim();
+  const house = (req.body.house || 'Gryffindor').trim();
   if (!name) return res.redirect('/');
   res.cookie('customerName', name, { maxAge: 1000 * 60 * 60 });
+  // store chosen house in cookie for later pages/snitch
+  res.cookie('house', house, { maxAge: 1000 * 60 * 60 * 24 * 30 });
   // If baker enters their name, send them immediately to /baker
   if (name.toLowerCase() === 'potter') return res.redirect('/baker');
   res.redirect('/order');
@@ -136,8 +141,9 @@ app.post('/snitch', (req, res) => {
   res.cookie('snitchPoints', String(next), { maxAge: 1000 * 60 * 60 * 24 * 30 });
   // Log to server console which user (by cookie) caught the snitch
   const who = (req.cookies.customerName || 'Unknown').toString();
-  console.log(`[Snitch] ${who} caught the Snitch (+${add}) — total ${next}`);
-  res.json({ points: next });
+  const house = (req.cookies.house || 'Gryffindor').toString();
+  console.log(`[Snitch] ${who} (${house}) caught the Snitch (+${add}) — total ${next}`);
+  res.json({ points: next, house });
 });
 
 // Delete a single order by id (Potter only)

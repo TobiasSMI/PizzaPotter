@@ -56,5 +56,4 @@ Bekannte Einschränkungen
 - Hochwertige SVG‑Icons statt Emojis.
 - Soundeffekte/Confetti beim Treffer (kleine Assets hinzufügen).
 
-Support
-Wenn du Verbesserungen möchtest (z. B. Persistenz, SVG‑Icons, Sound), sag kurz welche Funktion — ich implementiere sie gern.
+Wenn Du Verbesserungen möchtest (z. B. Persistenz, SVG‑Icons, Sound), sag kurz welche Funktion — ich implementiere sie gern.

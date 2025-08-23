@@ -65,12 +65,13 @@
         body: JSON.stringify({ add: 100 })
       }).then(r => r.json()).then(data => {
         const total = (data && data.points) ? data.points : null;
-        showToast('Super, 100 Punkte für Gryffindor' + (total !== null ? (' — Gesamt: ' + total) : ''));
+  const house = (data && data.house) ? data.house : (window.PP_HOUSE || 'Gryffindor');
+  showToast('Super, 100 Punkte für ' + house + (total !== null ? (' — Gesamt: ' + total) : ''));
         // update any badge on the page
         const badge = document.querySelector('.snitch-badge');
         if (badge) badge.textContent = total;
       }).catch(()=>{
-        showToast('Super, 100 Punkte für Gryffindor');
+        showToast('Super, 100 Punkte!');
       });
       anim.cancel();
       if (s.parentNode) s.remove();
