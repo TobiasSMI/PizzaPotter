@@ -17,7 +17,8 @@
       <% if (order) { %>
         <div class="thank-grid">
           <div class="thank-left">
-            <h2>Deine Bestellung</h2>
+            <h2>Deine Bestellung.</h2>
+            <p>Bitte etwas Geduld, wir können nicht hexen.</p>
             <div class="order-summary">
               <div><strong>Erstellt:</strong> <%= order.createdAtFormatted || order.createdAt %></div>
               <div><strong>Zutaten:</strong></div>
@@ -49,15 +50,10 @@
             <% 
         const sayings = [
           `Danke, ${name}! Selbst Dobby würde Deine Pizza servieren wollen.`,
-          `Mit so einer Bestellung, ${name}, bist Du der wahre Zaubermeister.`,
           `Accio Pizza! ${name}, Deine Lieferung ist unterwegs.`,
           `Sogar Snape lächelt bei Deiner Bestellung, ${name}.`,
           `Du hast mehr Geschmack als Bertie Botts Bohnen, ${name}!`,
           `Deine Pizza ist magischer als ein Patronus, ${name}.`,
-          `Sogar Voldemort würde für Deine Pizza zurückkehren, ${name}!`,
-          `Hagrid sagt: “Das ist eine große Bestellung, ${name}!”`,
-          `Mit dieser Pizza bist Du der Champion des Trimagischen Turniers, ${name}.`,
-          `Sogar die Peitschende Weide würde für Dich Platz machen, ${name}.`,
           `Deine Bestellung ist so geheim wie die Kammer des Schreckens, ${name}.`,
           `Du hast mehr Zauber als ein Nimbus 2000, ${name}!`,
         ];

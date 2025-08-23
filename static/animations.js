@@ -138,7 +138,7 @@
     };
     t.addEventListener('click', onClick);
     // auto remove after 3s
-    setTimeout(()=>{ if (t.parentNode) t.remove(); }, 3000);
+    setTimeout(()=>{ if (t.parentNode) t.remove(); }, 300);
   }
 
   // spawn occasional bonus targets (only on pages with bonusArea)
